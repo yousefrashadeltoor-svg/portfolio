@@ -18,23 +18,23 @@ import { aesthetics, type AestheticName } from "./aesthetics";
 import { aiSearchBots, aiTrainingBots } from "./aiCrawlers";
 
 // IMPORTANT: Replace with your own domain address - it's used for SEO in meta tags and schema
-const baseURL: string = "https://magic-portfolio-demo.vercel.app";
+const baseURL: string = "https://portfolio-zeta-indol-10.vercel.app";
 
 const routes: RoutesConfig = {
   "/": true,
   "/about": true,
   "/work": true,
-  "/blog": true,
-  "/gallery": true,
+  "/blog": false,
+  "/gallery": false,
 };
 
 const display: DisplayConfig = {
-  location: true,
-  time: true,
+  location: false,
+  time: false,
   themeSwitcher: true,
   // Shows a picker that lets visitors try every aesthetic. Handy for a demo,
   // usually off on a real portfolio.
-  aestheticSwitcher: true,
+  aestheticSwitcher: false,
   // Slides the header away while scrolling down a page and brings it back on scroll up.
   // Default: false
   hideHeaderOnScroll: false,
@@ -42,9 +42,7 @@ const display: DisplayConfig = {
 
 // Enable password protection on selected routes
 // Set password in the .env file, refer to .env.example
-const protectedRoutes: ProtectedRoutesConfig = {
-  "/work/automate-design-handovers-with-a-figma-to-code-pipeline": true,
-};
+const protectedRoutes: ProtectedRoutesConfig = {};
 
 // The look of the whole site: classic | editorial | swiss | aurora | terminal
 // Each one sets colors, fonts, background and home page layout (see aesthetics.ts).
@@ -66,7 +64,12 @@ const styleOverrides: Partial<StyleConfig> = {
 
 // Reorder, remove or swap home page sections. Leave empty to use the aesthetic's own.
 // Example: [{ type: "hero", variant: "split" }, { type: "work", variant: "index" }]
-const homeSections: HomeSection[] = [];
+const homeSections: HomeSection[] = [
+  { type: "hero", variant: "split" },
+  { type: "ticker" },
+  { type: "work", variant: "index" },
+  { type: "contact" },
+];
 
 const activeAesthetic: Aesthetic = aesthetics[aesthetic];
 
@@ -173,10 +176,10 @@ const socialSharing: SocialSharingConfig = {
 // are never included.
 const seo: SeoConfig = {
   // /sitemap-images.xml lists your gallery photos for image search, and robots.txt points to it
-  imageSitemap: true,
+  imageSitemap: false,
   // Structured data on /gallery: each photo with its size, your name as creator and credit,
   // and a copyright notice (gallery.copyrightNotice in content.tsx)
-  galleryStructuredData: true,
+  galleryStructuredData: false,
   // /llms.txt is a plain-text guide to your site for AI assistants. fullText adds
   // /llms-full.txt with the full text of every project and post. Set either to false to 404 it.
   llmsTxt: {

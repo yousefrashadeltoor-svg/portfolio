@@ -11,7 +11,6 @@ import {
 import { HoloFx, RevealFx, TiltFx } from "@once-ui-system/fx";
 import { about, home, person, routes } from "@/resources";
 import { isRouteEnabled } from "@/utils/routes";
-import { cityFromTimeZone } from "@/utils/cityFromTimeZone";
 
 export function HeroSplit() {
   return (
@@ -93,7 +92,7 @@ export function HeroSplit() {
                   <Column gap="4">
                     <Text textVariant="heading-strong-s">{person.name}</Text>
                     <Text textVariant="label-default-s" onBackground="neutral-weak">
-                      {person.role}, {cityFromTimeZone(person.location)}
+                      {person.role}
                     </Text>
                   </Column>
                   {home.availability && (
